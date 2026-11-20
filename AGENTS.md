@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Profitly)
+
+- All marketplace/product data goes through the `ResearchRepository` interface in `src/lib/research/`; UI never imports demo data for research results directly. Why: live providers must replace the demo repository without UI rewrites.
+- Financial maths lives only in pure functions (`src/lib/profit.ts`, `src/lib/inventory.ts`, `src/lib/recommendation.ts`) with tests beside them. Why: calculations must be trustworthy and verifiable.
+- Marketplace fee presets live in `src/lib/fees.ts`, are editable in the UI and labelled as unverified until a dated source is recorded. Why: fees change and differ by seller type.
+- Phase 1 persistence is device-local via `src/lib/store.ts` (single localStorage key, `useSyncExternalStore`); selectors must return stable slices, derive in `useMemo`. Why: no accounts yet; one key eases migration to the cloud database.
+- Any client-side scan/watchlist limit is a preview only; real enforcement must be server-side. Why: frontend counters can be bypassed.
+- Camera barcode scanning uses native `BarcodeDetector` with the `barcode-detector` ponyfill loaded dynamically from the scan screen only. Why: keeps WASM out of SSR and other routes.
