@@ -3,15 +3,23 @@ import type { MarketplaceSnapshot } from "./types";
 
 let cached: { token: string; expires: number; host: string } | null = null;
 
+/** Undo common copy-paste damage: smart dashes, non-breaking/zero-width spaces, stray whitespace. */
+function clean(v: string | undefined) {
+  return v
+    ?.replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[\s\u00a0\u200b-\u200d\ufeff]/g, "");
+}
+
 function config() {
-  const id = process.env["EBAY_CLIENT_ID"]?.trim();
-  const secret = process.env["EBAY_CLIENT_SECRET"]?.trim();
+  const id = clean(process.env["EBAY_CLIENT_ID"]);
+  const secret = clean(process.env["EBAY_CLIENT_SECRET"]);
   if (!id || !secret) return null;
   const sandbox = id.includes("-SBX-");
   return { id, secret, sandbox, host: sandbox ? "https://api.sandbox.ebay.com" : "https://api.ebay.com" };
 }
 
 async function getToken(c: NonNullable<ReturnType<typeof config>>) {
+  if (/[^\x21-\x7e]/.test(c.id + c.secret)) throw new Error("The saved eBay keys contain an unusual character — re-copy them from eBay.");
   if (cached && cached.host === c.host && cached.expires > Date.now() + 60_000) return cached.token;
   const res = await fetch(`${c.host}/identity/v1/oauth2/token`, {
     method: "POST",
