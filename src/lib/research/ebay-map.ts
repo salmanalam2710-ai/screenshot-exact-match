@@ -37,6 +37,7 @@ export function mapEbayItems(items: EbayItemSummary[]): Listing[] {
     const condition = mapEbayCondition(it.conditionId, it.condition);
     if (!condition) continue;
     const loc = it.itemLocation?.city || it.itemLocation?.postalCode;
+    const image = it.image?.imageUrl ?? it.thumbnailImages?.[0]?.imageUrl;
     out.push({
       id: it.itemId,
       title: it.title ?? "Untitled listing",
@@ -44,7 +45,7 @@ export function mapEbayItems(items: EbayItemSummary[]): Listing[] {
       condition,
       url: it.itemWebUrl,
       ...(loc ? { location: loc } : {}),
-      ...((it.image?.imageUrl ?? it.thumbnailImages?.[0]?.imageUrl) ? { image: it.image?.imageUrl ?? it.thumbnailImages?.[0]?.imageUrl } : {}),
+      ...(image ? { image } : {}),
     });
   }
   return out;
