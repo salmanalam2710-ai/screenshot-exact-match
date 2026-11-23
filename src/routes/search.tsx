@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DemoBadge, EmptyState, MatchBadge } from "@/components/profitly/bits";
 import { LiveEbayPanel } from "@/components/profitly/live-ebay-panel";
+import { VintedLinkCard } from "@/components/profitly/vinted-link-card";
 import { ProductRow } from "@/components/profitly/product-row";
 import { SearchBar } from "@/components/profitly/search-bar";
 import { productsQuery, searchQuery } from "@/lib/research";
@@ -66,6 +67,8 @@ function SearchPage() {
       </div>
 
       {q && <LiveEbayPanel query={q} barcode={looksLikeBarcode(q) ? q.replace(/\D/g, "") : undefined} />}
+
+      {q && !looksLikeBarcode(q) && <VintedLinkCard query={q} />}
 
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by category">
         {(["all", ...CATEGORIES] as const).map((c) => (

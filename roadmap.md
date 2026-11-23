@@ -13,7 +13,9 @@
 - [ ] Accounts + cloud database (waiting on user answer: keep device-only vs add accounts)
 - [ ] Server-side scan usage enforcement (needs accounts)
 - [x] Live eBay UK asking prices on search (built)
-- [ ] eBay keys verified (waiting on user: eBay rejected the saved keys — need Production App ID + Cert ID)
+- [x] eBay keys verified
+- [x] "Check on Vinted" link-out button on search (no Vinted search API exists)
+- [x] Re-report Depop current state + best next step (no code changes)
 - [ ] Real barcode product lookup (needs a product-data provider + key)
 
 ## Phase 3
