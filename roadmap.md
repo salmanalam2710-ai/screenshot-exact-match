@@ -12,7 +12,8 @@
 ## Phase 2 (waiting on user decisions / credentials)
 - [ ] Accounts + cloud database (waiting on user answer: keep device-only vs add accounts)
 - [ ] Server-side scan usage enforcement (needs accounts)
-- [ ] eBay Browse API integration (needs eBay developer credentials)
+- [x] Live eBay UK asking prices on search (built)
+- [ ] eBay keys verified (waiting on user: eBay rejected the saved keys — need Production App ID + Cert ID)
 - [ ] Real barcode product lookup (needs a product-data provider + key)
 
 ## Phase 3

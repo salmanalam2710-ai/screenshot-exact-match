@@ -21,4 +21,12 @@ export const marketplaceQuery = (id: string) =>
 export const soldQuery = (id: string) =>
   queryOptions({ queryKey: ["sold", id], queryFn: () => research.getSoldResearch(id), staleTime: 5 * 60_000 });
 
+export const liveMarketplaceQuery = (q: string, barcode?: string) =>
+  queryOptions({
+    queryKey: ["live-marketplace", q, barcode ?? null],
+    queryFn: () => research.searchMarketplace(q, barcode),
+    staleTime: 10 * 60_000,
+    retry: false,
+  });
+
 export * from "./types";

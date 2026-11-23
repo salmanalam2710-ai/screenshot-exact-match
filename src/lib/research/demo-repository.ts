@@ -2,9 +2,11 @@ import { DEMO_LISTINGS, DEMO_PRODUCTS, DEMO_SNAPSHOT_TIME, DEMO_SOLD, DEMO_SOURC
 import { matchProducts } from "./search";
 import { MARKETPLACES, MARKETPLACE_LABEL, type ResearchRepository } from "./types";
 
+import { searchEbayListings } from "./ebay.functions";
+
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Demo implementation of the research seam. Swap for live providers without touching the UI. */
+/** Demo catalogue + live eBay search. Product pages still use demo data; Swap for live providers without touching the UI. */
 export const demoRepository: ResearchRepository = {
   async search(query) {
     await wait(220);
@@ -28,6 +30,10 @@ export const demoRepository: ResearchRepository = {
       listings: byMk[mk] ?? [],
       message: `Live ${MARKETPLACE_LABEL[mk]} integration not connected — showing fictional demo asking prices.`,
     }));
+  },
+  /** Live: calls eBay's Browse API on the server. */
+  async searchMarketplace(query, barcode) {
+    return searchEbayListings({ data: { query, gtin: barcode } });
   },
   async getSoldResearch(productId) {
     await wait(300);

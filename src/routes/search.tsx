@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DemoBadge, EmptyState, MatchBadge } from "@/components/profitly/bits";
+import { LiveEbayPanel } from "@/components/profitly/live-ebay-panel";
 import { ProductRow } from "@/components/profitly/product-row";
 import { SearchBar } from "@/components/profitly/search-bar";
 import { productsQuery, searchQuery } from "@/lib/research";
@@ -63,6 +64,8 @@ function SearchPage() {
         </div>
         <DemoBadge label="Demo catalogue" />
       </div>
+
+      {q && <LiveEbayPanel query={q} barcode={looksLikeBarcode(q) ? q.replace(/\D/g, "") : undefined} />}
 
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by category">
         {(["all", ...CATEGORIES] as const).map((c) => (

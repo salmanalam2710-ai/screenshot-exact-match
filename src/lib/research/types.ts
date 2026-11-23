@@ -40,6 +40,8 @@ export interface Listing {
   location?: string;
   /** Only set for real listings from a permitted source. Never invented. */
   url?: string;
+  /** Listing photo URL from the marketplace (live data only). */
+  image?: string;
 }
 
 export interface MarketplaceSnapshot {
@@ -49,6 +51,8 @@ export interface MarketplaceSnapshot {
   /** ISO time the data was fetched/snapshotted. */
   lastUpdated?: string;
   listings: Listing[];
+  /** Total matching listings reported by the marketplace (may exceed listings returned). */
+  total?: number;
   message?: string;
 }
 
@@ -88,4 +92,6 @@ export interface ResearchRepository {
   getMarketplaceSnapshots(productId: string): Promise<MarketplaceSnapshot[]>;
   getSoldResearch(productId: string): Promise<SoldResearch>;
   listProducts(): Promise<Product[]>;
+  /** Live marketplace search for any free-text query or barcode (eBay UK asking prices). */
+  searchMarketplace(query: string, barcode?: string): Promise<MarketplaceSnapshot>;
 }

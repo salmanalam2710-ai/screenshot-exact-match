@@ -37,3 +37,4 @@ use the editor.
 - Phase 1 persistence is device-local via `src/lib/store.ts` (single localStorage key, `useSyncExternalStore`); selectors must return stable slices, derive in `useMemo`. Why: no accounts yet; one key eases migration to the cloud database.
 - Any client-side scan/watchlist limit is a preview only; real enforcement must be server-side. Why: frontend counters can be bypassed.
 - Camera barcode scanning uses native `BarcodeDetector` with the `barcode-detector` ponyfill loaded dynamically from the scan screen only. Why: keeps WASM out of SSR and other routes.
+- Live eBay data uses the Browse API with an app token minted server-side in `src/lib/research/ebay.server.ts` (keys from secrets, `-SBX-` Client IDs route to sandbox), exposed via `ebay.functions.ts` and `ResearchRepository.searchMarketplace`. Why: keys stay server-only and the UI stays provider-agnostic.
