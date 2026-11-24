@@ -16,7 +16,8 @@
 - [x] eBay keys verified
 - [x] "Check on Vinted" link-out button on search (no Vinted search API exists)
 - [x] Re-report Depop current state + best next step (no code changes)
-- [ ] Real barcode product lookup (needs a product-data provider + key)
+- [x] Real barcode lookup via live eBay UK listings (scan → eBay by barcode)
+- [ ] Barcode product names/photos from a product database (optional, later)
 
 ## Phase 3
 - [ ] Completed-sale research from an authorised source

@@ -50,3 +50,18 @@ export function mapEbayItems(items: EbayItemSummary[]): Listing[] {
   }
   return out;
 }
+
+/**
+ * Barcode forms to try on eBay, in order. Sellers store the same code as UPC-A (12),
+ * EAN-13 or GTIN-14, so a scanned 13-digit "0…" code may only match its 12-digit form.
+ */
+export function gtinVariants(code: string): string[] {
+  const digits = code.replace(/\D/g, "");
+  if (!/^\d{8,14}$/.test(digits)) return [];
+  const core = digits.replace(/^0+/, "");
+  const out = [digits];
+  for (const len of [12, 13, 14]) {
+    if (core.length <= len) out.push(core.padStart(len, "0"));
+  }
+  return [...new Set(out)];
+}

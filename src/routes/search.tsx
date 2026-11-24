@@ -103,7 +103,7 @@ function SearchPage() {
           title="No matching products"
           body={
             q && looksLikeBarcode(q)
-              ? "That barcode isn't in the demo catalogue. Try searching by brand and model instead."
+              ? "That barcode isn't in the demo catalogue — check the live eBay results above, or search by brand and model."
               : "Try fewer words, the brand on its own, or the model number from the label."
           }
           action={

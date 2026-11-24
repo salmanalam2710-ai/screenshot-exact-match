@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { AlertCircle, Camera, CameraOff, Keyboard, Loader2, ScanLine, Search, SearchX, ShieldCheck } from "lucide-react";
+import { AlertCircle, Camera, CameraOff, Keyboard, Loader2, Search, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { DemoBadge } from "@/components/profitly/bits";
@@ -26,7 +26,6 @@ type Phase =
   | { kind: "starting" }
   | { kind: "scanning" }
   | { kind: "looking-up"; code: string }
-  | { kind: "no-match"; code: string }
   | { kind: "error"; reason: "denied" | "unsupported" | "no-camera" | "failed" | "lookup"; code?: string };
 
 function ScanPage() {
@@ -51,12 +50,13 @@ function ScanPage() {
       setPhase({ kind: "looking-up", code });
       try {
         const results = await research.search(code);
-        actions.recordScan();
         const exact = results.find((r) => r.quality === "exact");
         if (exact) {
+          actions.recordScan();
           navigate({ to: "/product/$id", params: { id: exact.product.id }, search: { m: "exact" } });
         } else {
-          setPhase({ kind: "no-match", code });
+          // Not in the demo catalogue: the search page looks the barcode up on live eBay UK (and counts the scan).
+          navigate({ to: "/search", search: { q: code } });
         }
       } catch {
         setPhase({ kind: "error", reason: "lookup", code });
@@ -127,7 +127,7 @@ function ScanPage() {
     <div className="animate-fade-up mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Scan a barcode</h1>
-        <DemoBadge label="Demo catalogue" />
+        <DemoBadge label="Demo catalogue + live eBay" />
       </div>
 
       {/* Camera viewport */}
@@ -177,22 +177,7 @@ function ScanPage() {
             <Loader2 className="size-8 animate-spin text-primary" />
             <p className="mt-3 font-semibold">Barcode found</p>
             <p className="tabular font-mono text-sm text-muted-foreground">{phase.code}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Looking it up…</p>
-          </div>
-        )}
-
-        {phase.kind === "no-match" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center" role="alert">
-            <SearchX className="size-8 text-muted-foreground" />
-            <p className="mt-3 font-semibold">No match for this barcode</p>
-            <p className="tabular font-mono text-sm text-muted-foreground">{phase.code}</p>
-            <p className="mt-1 max-w-xs text-xs text-muted-foreground">
-              Only the demo catalogue is searchable right now — real barcode lookup isn't connected yet.
-            </p>
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <Button variant="secondary" onClick={startCamera}><ScanLine /> Scan again</Button>
-              <Button asChild><Link to="/search" search={{ q: undefined }}><Search /> Search by name</Link></Button>
-            </div>
+            <p className="mt-1 text-xs text-muted-foreground">Looking it up on eBay UK…</p>
           </div>
         )}
 
