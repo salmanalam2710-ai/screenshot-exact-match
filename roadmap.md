@@ -18,6 +18,7 @@
 - [x] Re-report Depop current state + best next step (no code changes)
 - [x] Real barcode lookup via live eBay UK listings (scan → eBay by barcode)
 - [ ] Barcode product names/photos from a product database (optional, later)
+- [x] Search by photo (AI guess → review → eBay search)
 
 ## Phase 3
 - [ ] Completed-sale research from an authorised source

@@ -38,3 +38,4 @@ use the editor.
 - Any client-side scan/watchlist limit is a preview only; real enforcement must be server-side. Why: frontend counters can be bypassed.
 - Camera barcode scanning uses native `BarcodeDetector` with the `barcode-detector` ponyfill loaded dynamically from the scan screen only. Why: keeps WASM out of SSR and other routes.
 - Live eBay data uses the Browse API with an app token minted server-side in `src/lib/research/ebay.server.ts` (keys from secrets, `-SBX-` Client IDs route to sandbox), exposed via `ebay.functions.ts` and `ResearchRepository.searchMarketplace`. Why: keys stay server-only and the UI stays provider-agnostic.
+- Photo recognition sends a shrunk photo to a server function (`photo-id.functions.ts` → `photo-id.server.ts`, Lovable AI Gateway SDK); parsing/validation are pure in `photo-id.ts` with tests. Why: keeps AI keys server-only and results verifiable.

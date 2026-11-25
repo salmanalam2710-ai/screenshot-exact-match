@@ -41,7 +41,7 @@ const INTEGRATIONS = [
   { name: "Depop", detail: "No public API confirmed — investigating partners", icon: ShoppingBag, status: "Not connected" },
   { name: "Barcode product lookup", detail: "Product database for real barcodes", icon: ScanBarcode, status: "Not connected" },
   { name: "Camera scanning", detail: "Runs on your device where the browser allows", icon: Camera, status: "On device" },
-  { name: "Photo recognition", detail: "Image-recognition service", icon: Image, status: "Not connected" },
+  { name: "Photo recognition", detail: "AI guesses products from your photos", icon: Image, status: "Connected" },
   { name: "Payments", detail: "Subscription billing", icon: CreditCard, status: "Not connected" },
   { name: "Accounts & cloud sync", detail: "Sign-in, password reset, saved data", icon: Database, status: "Not connected" },
 ] as const;
