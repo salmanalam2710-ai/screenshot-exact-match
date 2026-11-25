@@ -15,6 +15,7 @@
 - [x] Live eBay UK asking prices on search (built)
 - [x] eBay keys verified
 - [x] "Check on Vinted" link-out button on search (no Vinted search API exists)
+- [x] "Search Facebook Marketplace" link-out on search + photo window (Meta gives apps no listings feed)
 - [x] Re-report Depop current state + best next step (no code changes)
 - [x] Real barcode lookup via live eBay UK listings (scan → eBay by barcode)
 - [ ] Barcode product names/photos from a product database (optional, later)

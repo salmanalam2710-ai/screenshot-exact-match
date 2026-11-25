@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertCircle, Camera, ImageIcon, Loader2, Search } from "lucide-react";
+import { AlertCircle, Camera, ExternalLink, ImageIcon, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { identifyPhoto } from "@/lib/research/photo-id.functions";
+import { facebookMarketplaceSearchUrl } from "@/lib/research/marketplace-links";
 import type { PhotoIdentification } from "@/lib/research/photo-id";
 
 type Phase =
@@ -69,6 +70,13 @@ export function PhotoSearchButton() {
     navigate({ to: "/search", search: { q } });
   };
 
+  /** Facebook gives apps no listings feed, so this opens the search on Facebook's own site. */
+  const searchFacebook = () => {
+    const q = phrase.trim();
+    if (!q) return;
+    window.open(facebookMarketplaceSearchUrl(q), "_blank", "noopener,noreferrer");
+  };
+
   return (
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) reset(); }}>
       <DialogTrigger asChild>
@@ -124,23 +132,29 @@ export function PhotoSearchButton() {
             <Input id="photo-phrase" value={phrase} onChange={(e) => setPhrase(e.target.value)} />
             <div className="grid gap-2 sm:grid-cols-2">
               <Button onClick={search} disabled={!phrase.trim()}><Search /> Search eBay</Button>
-              <Button variant="secondary" onClick={reset}>Try another photo</Button>
+              <Button variant="secondary" onClick={searchFacebook} disabled={!phrase.trim()}>
+                <ExternalLink /> Search Facebook Marketplace
+              </Button>
+              <Button variant="secondary" onClick={reset} className="sm:col-span-2">Try another photo</Button>
             </div>
+            <p className="text-[11px] text-muted-foreground">
+              Facebook listings and prices aren't shown in Profitly — this opens Facebook in a new tab.
+            </p>
           </div>
         ) : (
           <Fallback message="We couldn't tell what this is. Try a clearer photo of the item or its label, or type what you're looking for."
-            phrase={phrase} setPhrase={setPhrase} onSearch={search} onRetry={reset} />
+            phrase={phrase} setPhrase={setPhrase} onSearch={search} onFacebook={searchFacebook} onRetry={reset} />
         ))}
 
         {phase.kind === "error" && (
-          <Fallback message={phase.message} phrase={phrase} setPhrase={setPhrase} onSearch={search} onRetry={reset} />
+          <Fallback message={phase.message} phrase={phrase} setPhrase={setPhrase} onSearch={search} onFacebook={searchFacebook} onRetry={reset} />
         )}
       </DialogContent>
     </Dialog>
   );
 }
 
-function Fallback(props: { message: string; phrase: string; setPhrase: (v: string) => void; onSearch: () => void; onRetry: () => void }) {
+function Fallback(props: { message: string; phrase: string; setPhrase: (v: string) => void; onSearch: () => void; onFacebook: () => void; onRetry: () => void }) {
   return (
     <div className="space-y-3">
       <p className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -150,8 +164,14 @@ function Fallback(props: { message: string; phrase: string; setPhrase: (v: strin
         onChange={(e) => props.setPhrase(e.target.value)} />
       <div className="grid gap-2 sm:grid-cols-2">
         <Button onClick={props.onSearch} disabled={!props.phrase.trim()}><Search /> Search eBay</Button>
-        <Button variant="secondary" onClick={props.onRetry}>Try another photo</Button>
+        <Button variant="secondary" onClick={props.onFacebook} disabled={!props.phrase.trim()}>
+          <ExternalLink /> Search Facebook Marketplace
+        </Button>
+        <Button variant="secondary" onClick={props.onRetry} className="sm:col-span-2">Try another photo</Button>
       </div>
+      <p className="text-[11px] text-muted-foreground">
+        Facebook listings and prices aren't shown in Profitly — this opens Facebook in a new tab.
+      </p>
     </div>
   );
 }
