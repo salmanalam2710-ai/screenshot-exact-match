@@ -3,7 +3,6 @@ import { Boxes, Calculator, CreditCard, Heart, Home, ScanLine, UserRound } from 
 import type { ReactNode } from "react";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
-import { DATA_MODE } from "@/lib/research";
 
 const PRIMARY = [
   { to: "/", label: "Home", icon: Home },
@@ -43,11 +42,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto rounded-xl border border-sidebar-border bg-surface p-3 text-xs text-muted-foreground">
-          <p className="font-semibold text-foreground">Prototype</p>
+          <p className="font-semibold text-foreground">Data sources</p>
           <p className="mt-1 leading-relaxed">
-            {DATA_MODE === "demo"
-              ? "Marketplace data is fictional demo data until live integrations are connected."
-              : "Live data connected."}
+            Search shows live eBay asking prices. Demo catalogue prices and sold-price estimates are fictional.
+          </p>
+          <p className="mt-1 leading-relaxed">
+            Vinted and Facebook searches open their websites; their listings and prices aren’t shown here.
           </p>
         </div>
       </aside>
