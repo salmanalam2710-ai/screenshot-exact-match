@@ -130,7 +130,7 @@ function WatchlistPage() {
                     </div>
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-border pt-2.5">
-                    <p className="text-[11px] text-muted-foreground">Last updated: no live data yet</p>
+                    <p className="text-[11px] text-muted-foreground">Saved estimates — not automatically updated from eBay</p>
                     <div className="flex gap-1">
                       <Button size="sm" variant="ghost" onClick={() => setEditing(w)} aria-label={`Edit prices for ${product.name}`}>
                         <Pencil /> Edit
@@ -164,7 +164,7 @@ function WatchlistPage() {
             <DemoBadge label="Unavailable" />
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Alerts need live marketplace data and a scheduled price check on our servers. Neither is connected yet, so we won't pretend to watch prices for you.
+            Live eBay search is available, but scheduled watchlist checks aren't connected. Price alerts are unavailable.
           </p>
         </div>
         <Switch disabled aria-label="Price alerts (unavailable)" />

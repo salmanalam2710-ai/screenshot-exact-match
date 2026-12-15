@@ -27,7 +27,7 @@ export const PLANS: Plan[] = [
     tagline: "Try Profitly on your next car boot.",
     features: [
       { label: "Basic product search", status: "available" },
-      { label: "Marketplace comparisons (demo data until connected)", status: "demo" },
+      { label: "Marketplace comparisons (fictional demo prices)", status: "demo" },
       { label: "Standard profit calculator", status: "available" },
       { label: "Watchlist (up to 10 items)", status: "available" },
     ],
@@ -41,7 +41,7 @@ export const PLANS: Plan[] = [
     scansLabel: "300 research scans / month",
     tagline: "For regular weekend flippers.",
     features: [
-      { label: "Supported marketplace comparisons", status: "demo" },
+      { label: "Marketplace comparisons (fictional demo prices)", status: "demo" },
       { label: "Completed-sale research where licensed", status: "coming" },
       { label: "Advanced profit calculator", status: "available" },
       { label: "Maximum buy price", status: "available" },

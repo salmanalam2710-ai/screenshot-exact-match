@@ -1,6 +1,6 @@
 import { DEMO_LISTINGS, DEMO_PRODUCTS, DEMO_SNAPSHOT_TIME, DEMO_SOLD, DEMO_SOURCE_LABEL } from "./demo-data";
 import { matchProducts } from "./search";
-import { MARKETPLACES, MARKETPLACE_LABEL, type ResearchRepository } from "./types";
+import { MARKETPLACES, type ResearchRepository } from "./types";
 
 import { searchEbayListings } from "./ebay.functions";
 
@@ -28,7 +28,7 @@ export const demoRepository: ResearchRepository = {
       sourceLabel: DEMO_SOURCE_LABEL,
       lastUpdated: DEMO_SNAPSHOT_TIME,
       listings: byMk[mk] ?? [],
-      message: `Live ${MARKETPLACE_LABEL[mk]} integration not connected — showing fictional demo asking prices.`,
+      message: "These are fictional demo asking prices, not live listings. Live eBay asking prices are available on Search.",
     }));
   },
   /** Live: calls eBay's Browse API on the server. */

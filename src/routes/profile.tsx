@@ -35,11 +35,11 @@ export const Route = createFileRoute("/profile")({
 });
 
 const INTEGRATIONS = [
-  { name: "eBay listings", detail: "Official eBay Browse API (active listings)", icon: ShoppingBag, status: "Not connected" },
+  { name: "eBay listings", detail: "Live UK asking prices on Search — product pages still use demo prices", icon: ShoppingBag, status: "Connected" },
   { name: "eBay sold prices", detail: "Needs an authorised completed-sales source", icon: ShoppingBag, status: "Not connected" },
-  { name: "Vinted", detail: "No public API confirmed — investigating partners", icon: ShoppingBag, status: "Not connected" },
+  { name: "Vinted", detail: "Search opens Vinted — listings and prices aren't shown here", icon: ShoppingBag, status: "External search" },
   { name: "Depop", detail: "No public API confirmed — investigating partners", icon: ShoppingBag, status: "Not connected" },
-  { name: "Barcode product lookup", detail: "Product database for real barcodes", icon: ScanBarcode, status: "Not connected" },
+  { name: "Barcode product lookup", detail: "Live eBay barcode search; a separate product database isn't connected", icon: ScanBarcode, status: "eBay search" },
   { name: "Camera scanning", detail: "Runs on your device where the browser allows", icon: Camera, status: "On device" },
   { name: "Photo recognition", detail: "AI guesses products from your photos", icon: Image, status: "Connected" },
   { name: "Payments", detail: "Subscription billing", icon: CreditCard, status: "Not connected" },

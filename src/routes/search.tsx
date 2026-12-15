@@ -60,11 +60,9 @@ function SearchPage() {
         <div>
           <h1 className="text-xl font-bold">{q ? <>Results for “{q}”</> : "Browse products"}</h1>
           <p className="text-xs text-muted-foreground">
-            {q && looksLikeBarcode(q) ? "Searching by barcode" : "Searching demo catalogue"} ·{" "}
-            {loading ? "…" : `${filtered.length} found`}
+            {q ? "Live eBay asking prices and a separate fictional demo catalogue." : "Fictional demo products — search for live eBay asking prices."}
           </p>
         </div>
-        <DemoBadge label="Demo catalogue" />
       </div>
 
       {q && <LiveEbayPanel query={q} barcode={looksLikeBarcode(q) ? q.replace(/\D/g, "") : undefined} />}
@@ -72,6 +70,16 @@ function SearchPage() {
       {q && !looksLikeBarcode(q) && <VintedLinkCard query={q} />}
 
       {q && !looksLikeBarcode(q) && <FacebookLinkCard query={q} />}
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-base font-semibold">Demo catalogue</h2>
+          <p className="text-xs text-muted-foreground">
+            {loading ? "…" : `${filtered.length} demo matches`} · fictional products and prices
+          </p>
+        </div>
+        <DemoBadge label="Demo catalogue" />
+      </div>
 
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by category">
         {(["all", ...CATEGORIES] as const).map((c) => (

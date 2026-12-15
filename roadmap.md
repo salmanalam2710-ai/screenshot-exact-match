@@ -20,6 +20,7 @@
 - [x] Real barcode lookup via live eBay UK listings (scan → eBay by barcode)
 - [ ] Barcode product names/photos from a product database (optional, later)
 - [x] Search by photo (AI guess → review → eBay search)
+- [x] Correct outdated marketplace notices: distinguish live eBay search from fictional catalogue prices
 
 ## Phase 3
 - [ ] Completed-sale research from an authorised source
